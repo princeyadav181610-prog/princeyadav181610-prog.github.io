@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Yadav — Digital Professional Portfolio | MGNM501</title>
+<style>
+  :root {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #38bdf8;
+    --accent-2: #818cf8;
+    --badge-bg: rgba(56, 189, 248, 0.14);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15, 23, 42, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0.85rem 1.5rem;
+  }
+  .nav-inner {
+    max-width: 1080px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .brand {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #fff;
+  }
+  .brand span { color: var(--accent); }
+  .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.1rem;
+  }
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+  .container {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+  .hero {
+    background: linear-gradient(135deg, #1e293b 0%, #172033 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2.4rem;
+    margin-bottom: 2.5rem;
+  }
+  .course-pill {
+    display: inline-block;
+    background: var(--badge-bg);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 0.25rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    margin-bottom: 1rem;
+  }
+  h1 {
+    font-size: 2.3rem;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 0.45rem;
+  }
+  .subtitle {
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .contact-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-bar a { color: var(--text); text-decoration: none; }
+  .contact-bar a:hover { color: var(--accent); text-decoration: underline; }
+  .aspiration-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 820px) {
+    .aspiration-grid { grid-template-columns: 1fr 1fr; }
+  }
+  .box {
+    background: rgba(15, 23, 42, 0.65);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.35rem;
+  }
+  .box h3 {
+    color: #fff;
+    font-size: 1.02rem;
+    margin-bottom: 0.55rem;
+  }
+  .box p, .box li { font-size: 0.93rem; color: var(--muted); }
+  .improvement-box {
+    margin-top: 1.25rem;
+    background: rgba(129, 140, 248, 0.1);
+    border: 1px solid rgba(129, 140, 248, 0.3);
+    border-radius: 12px;
+    padding: 1.35rem;
+  }
+  .improvement-box h3 { color: #c7d2fe; font-size: 1rem; margin-bottom: 0.5rem; }
+  .improvement-box ul { padding-left: 1.2rem; color: var(--muted); font-size: 0.92rem; }
+  .improvement-box li { margin-bottom: 0.35rem; }
+  section { margin-bottom: 3rem; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.65rem;
+    margin-bottom: 1.5rem;
+  }
+  .section-header h2 { font-size: 1.45rem; color: #fff; }
+  .section-tag { font-size: 0.8rem; color: var(--accent); font-weight: 600; }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.35rem;
+  }
+  @media (min-width: 780px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+  @media (min-width: 780px) {
+    .grid-3 { grid-template-columns: repeat(3, 1fr); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.45rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+  .card-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+  .card h3 {
+    font-size: 1.12rem;
+    color: #fff;
+    margin-bottom: 0.45rem;
+  }
+  .card-meta {
+    font-size: 0.83rem;
+    color: #cbd5e1;
+    margin-bottom: 0.75rem;
+    font-weight: 500;
+  }
+  .card p {
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 1rem;
+  }
+  .cert-preview {
+    margin: 0.75rem 0 1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: #0b1120;
+  }
+  .cert-preview img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transition: transform 0.3s ease;
+  }
+  .cert-preview:hover img { transform: scale(1.02); }
+  .cert-caption {
+    padding: 0.45rem 0.75rem;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: #131c31;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: auto;
+  }
+  .btn {
+    display: inline-block;
+    padding: 0.45rem 0.9rem;
+    border-radius: 8px;
+    font-size: 0.83rem;
+    font-weight: 600;
+    text-decoration: none;
+    background: var(--badge-bg);
+    color: var(--accent);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    transition: all 0.2s;
+  }
+  .btn:hover {
+    background: var(--accent);
+    color: #0f172a;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #0f172a;
+  }
+  .btn-primary:hover {
+    background: #7dd3fc;
+  }
+  .skills-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+    margin-bottom: 1.5rem;
+  }
+  .skill-pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: #cbd5e1;
+    padding: 0.38rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.84rem;
+  }
+  .timeline-item {
+    background: var(--surface);
+    border-left: 3px solid var(--accent);
+    border-top: 1px solid var(--border);
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    border-radius: 0 12px 12px 0;
+    padding: 1.3rem 1.5rem;
+    margin-bottom: 1.1rem;
+  }
+  .timeline-item h3 { color: #fff; font-size: 1.06rem; }
+  .timeline-meta { color: var(--accent); font-size: 0.84rem; font-weight: 600; margin: 0.2rem 0 0.6rem; }
+  .timeline-item p { color: var(--muted); font-size: 0.92rem; }
+  footer {
+    text-align: center;
+    padding: 2rem 1rem;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">Prince <span>Yadav</span></div>
+    <div class="nav-links">
+      <a href="#aspiration">Aspiration</a>
+      <a href="#projects">Academic Projects</a>
+      <a href="#certifications">Certifications &amp; Skills</a>
+      <a href="#exposure">Exposure &amp; Education</a>
+      <a href="#leadership">Activities &amp; Leadership</a>
+      <a href="#profiles">Profiles</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+  <!-- SECTION 1: INTRODUCTION & CAREER ASPIRATION -->
+  <header class="hero" id="aspiration">
+    <div class="course-pill">MGNM501: Career Planning — Digital Professional Portfolio (v1.0)</div>
+    <h1>Prince Yadav</h1>
+    <div class="subtitle">MBA Candidate (Strategy, Operations &amp; Business Analysis) | BCA Graduate | Lovely Professional University</div>
+    <div class="contact-bar">
+      <span>Nagra, Ballia, Uttar Pradesh / Phagwara, Punjab</span>
+      <span>+91 8318039202</span>
+      <a href="mailto:princeyadav181610@gmail.com">princeyadav181610@gmail.com</a>
+      <a href="https://www.linkedin.com/in/prince-yadav-5611a2269" target="_blank" rel="noopener">LinkedIn Profile</a>
+    </div>
+
+    <div class="aspiration-grid">
+      <div class="box">
+        <h3>Portfolio Introduction</h3>
+        <p>I am a first-year Master of Business Administration (MBA) candidate at Lovely Professional University with an undergraduate foundation in Bachelor of Computer Applications (BCA). Combining technical literacy in SQL, C programming, and structured data analysis with management coursework in Strategy, Operations, Business Statistics, and Corporate Finance, I focus on translating analytical insights into practical business decisions.</p>
+      </div>
+      <div class="box">
+        <h3>Career Aspiration Statement</h3>
+        <p>My short-term career aspiration is to secure a high-impact summer internship and subsequent management role in <strong>Business Analysis, Strategy, or Operations Management</strong> where I can leverage my dual background in computer applications and business administration. Over the next two years, I aim to build end-to-end expertise in data-driven decision-making, ESG-aligned corporate finance, and operational optimization to contribute measurable value to a growth-oriented enterprise.</p>
+      </div>
+    </div>
+
+    <div class="improvement-box">
+      <h3>Areas Identified for Future Portfolio Improvement (Version 2.0 Roadmap)</h3>
+      <ul>
+        <li><strong>Summer Internship Case Deliverables:</strong> Document live corporate internship projects with quantified KPI improvements, process maps, and supervisor feedback upon completing my MBA summer internship.</li>
+        <li><strong>Interactive Business Analytics Dashboards:</strong> Expand SQL and MS Excel capabilities into interactive Power BI / Tableau dashboards hosted directly within the portfolio.</li>
+        <li><strong>GitHub Technical Repository:</strong> Publish structured SQL query scripts, statistical case models, and business analysis notebooks to demonstrate reproducible technical execution.</li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- SECTION 2: ACADEMIC & TECHNICAL PROJECTS -->
+  <section id="projects">
+    <div class="section-header">
+      <h2>Academic &amp; Technical Projects</h2>
+      <span class="section-tag">Applied Analytics &amp; Business Coursework</span>
+    </div>
+
+    <div class="grid-3">
+      <article class="card">
+        <div>
+          <div class="card-tag">Business Statistics &amp; Analytics</div>
+          <h3>Quantitative Market &amp; Operational Data Analysis</h3>
+          <div class="card-meta">Role: Student Analyst | Tools: MS Excel, Business Statistics</div>
+          <p>Applied descriptive and inferential statistical methods, trend forecasting, and structured spreadsheet modeling to evaluate operational performance and market demand scenarios as part of MBA quantitative coursework.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Computer Applications (BCA)</div>
+          <h3>Relational Database &amp; Structured Programming Project</h3>
+          <div class="card-meta">Role: Developer | Tools: SQL (Basic), C Programming (Basic)</div>
+          <p>Designed normalized relational database schemas and wrote structured SQL queries alongside foundational C programs during undergraduate BCA training to practice logical problem-solving and data retrieval.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <div class="card-tag">Corporate Finance &amp; ESG</div>
+          <h3>ESG Integration &amp; Financial Strategy Case Analysis</h3>
+          <div class="card-meta">Role: Researcher | Tools: Financial Accounting, ESG Frameworks</div>
+          <p>Examined how Environmental, Social, and Governance (ESG) metrics influence corporate valuation, risk management, and sustainable capital allocation in modern enterprises.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 3: CERTIFICATIONS & SKILL DEVELOPMENT WITH VISUAL PROOF -->
+  <section id="certifications">
+    <div class="section-header">
+      <h2>Certifications &amp; Skill Development (With Verified Proof)</h2>
+      <span class="section-tag">Credentials &amp; Core Competencies</span>
+    </div>
+
+    <div class="skills-wrap">
+      <span class="skill-pill">MS Excel &amp; Data Analysis</span>
+      <span class="skill-pill">SQL (Basic)</span>
+      <span class="skill-pill">C Programming (Basic)</span>
+      <span class="skill-pill">Market Research</span>
+      <span class="skill-pill">Business Statistics</span>
+      <span class="skill-pill">Financial Accounting &amp; ESG</span>
+      <span class="skill-pill">Operations &amp; Strategy</span>
+      <span class="skill-pill">Business Communication</span>
+      <span class="skill-pill">MS PowerPoint &amp; Word</span>
+      <span class="skill-pill">Problem Solving &amp; Teamwork</span>
+    </div>
+
+    <div class="grid-2">
+      <!-- Certificate 1: Corporate Finance ESG -->
+      <article class="card">
+        <div>
+          <div class="card-tag">Finance &amp; Sustainability</div>
+          <h3>Corporate Finance: Environmental, Social, and Governance (ESG)</h3>
+          <div class="card-meta">Verified Digital Certificate • LinkedIn Learning / Professional Development</div>
+          <div class="cert-preview">
+            <a href="https://postimg.cc/67D53cTC" target="_blank" rel="noopener">
+              <img src="https://i.postimg.cc/67D53cTC/2-image-7f48759f.jpg" alt="Corporate Finance ESG Certificate - Prince Yadav">
+            </a>
+            <div class="cert-caption">
+              <span>Verified Proof: Corporate Finance ESG</span>
+              <a href="https://postimg.cc/67D53cTC" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Full View ↗</a>
+            </div>
+          </div>
+          <p>Gained foundational knowledge in sustainable finance, ESG reporting standards, stakeholder governance, and aligning corporate financial strategy with long-term environmental and social responsibility.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://postimg.cc/67D53cTC" target="_blank" rel="noopener" class="btn btn-primary">View Certificate</a>
+        </div>
+      </article>
+
+      <!-- Certificate 2: Freelancing Tips -->
+      <article class="card">
+        <div>
+          <div class="card-tag">Professional &amp; Client Readiness</div>
+          <h3>Freelancing Tips &amp; Independent Consulting Fundamentals</h3>
+          <div class="card-meta">Verified Digital Certificate • LinkedIn Learning / Professional Development</div>
+          <div class="cert-preview">
+            <a href="https://postimg.cc/bZVvXph6" target="_blank" rel="noopener">
+              <img src="https://i.postimg.cc/bZVvXph6/1-image-4341e861.jpg" alt="Freelancing Tips Certificate - Prince Yadav">
+            </a>
+            <div class="cert-caption">
+              <span>Verified Proof: Freelancing Tips</span>
+              <a href="https://postimg.cc/bZVvXph6" target="_blank" rel="noopener" style="color:#38bdf8;text-decoration:none;">Full View ↗</a>
+            </div>
+          </div>
+          <p>Developed practical competencies in client communication, project scoping, time management, and delivering independent analytical and digital services professionally.</p>
+        </div>
+        <div class="btn-group">
+          <a href="https://postimg.cc/bZVvXph6" target="_blank" rel="noopener" class="btn btn-primary">View Certificate</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: ACADEMIC FOUNDATION, INDUSTRY EXPOSURE & COMPETITIONS -->
+  <section id="exposure">
+    <div class="section-header">
+      <h2>Academic Foundation, Exposure &amp; Competitions</h2>
+      <span class="section-tag">Education &amp; Competitive Milestones</span>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Master of Business Administration (MBA) — First Year</h3>
+      <div class="timeline-meta">Lovely Professional University (LPU), Phagwara, Punjab • 2025 – 2027</div>
+      <p>Building cross-functional management acumen across Business Management, Managerial Economics, Financial Accounting, Marketing Management, Organizational Behavior, and Business Statistics. Actively preparing for Summer Internship mandates in Strategy, Operations, and Business Analysis.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>Bachelor of Computer Application (BCA) — 66.10%</h3>
+      <div class="timeline-meta">United Institute of Management (FUGS), Prayagraj, Uttar Pradesh • 2023 – 2026</div>
+      <p>Established a technical foundation in computer applications, SQL database fundamentals, C programming, and structured analytical problem-solving.</p>
+    </div>
+
+    <div class="timeline-item">
+      <h3>School-Level General Knowledge (GK) Competition — 2nd Position</h3>
+      <div class="timeline-meta">Devasthaly Vidyapeeth, Chilkahar, Ballia, Uttar Pradesh</div>
+      <p>Secured 2nd position in an inter-house General Knowledge competition, demonstrating strong current affairs awareness, analytical recall, and competitive drive alongside consistent academic performance (Class X: 81%, Class XII: 63.06%).</p>
+    </div>
+  </section>
+
+  <!-- SECTION 5: EXTRACURRICULAR, LEADERSHIP & TEAMWORK -->
+  <section id="leadership">
+    <div class="section-header">
+      <h2>Extracurricular Leadership &amp; Personal Development</h2>
+      <span class="section-tag">Teamwork, Adaptability &amp; Cultural Awareness</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <div>
+          <div class="card-tag">Sports &amp; Team Collaboration</div>
+          <h3>Athletics &amp; Team Sports Participation</h3>
+          <div class="card-meta">Discipline, Resilience &amp; Peer Coordination</div>
+          <p>Regularly participate in organized sports activities, cultivating teamwork, collaborative leadership, stress resilience, and goal-oriented discipline applicable to fast-paced business environments.</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="card-tag">Cultural Adaptability</div>
+          <h3>Travel Exploration &amp; Music</h3>
+          <div class="card-meta">Cross-Cultural Communication &amp; Interpersonal Agility</div>
+          <p>Active engagement in travel across regions and musical pursuits, strengthening cross-cultural communication, adaptability to new environments, and interpersonal rapport within diverse teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INTEGRATED DIGITAL PROFILES -->
+  <section id="profiles">
+    <div class="section-header">
+      <h2>Integrated Professional Profiles</h2>
+      <span class="section-tag">Verified Links &amp; Credentials</span>
+    </div>
+
+    <div class="btn-group">
+      <a href="https://www.linkedin.com/in/prince-yadav-5611a2269" target="_blank" rel="noopener" class="btn btn-primary">LinkedIn Profile (/in/prince-yadav-5611a2269)</a>
+      <a href="https://postimg.cc/67D53cTC" target="_blank" rel="noopener" class="btn">Corporate Finance ESG Certificate</a>
+      <a href="https://postimg.cc/bZVvXph6" target="_blank" rel="noopener" class="btn">Freelancing Tips Certificate</a>
+      <a href="mailto:princeyadav181610@gmail.com" class="btn">Email Prince Yadav</a>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  &copy; 2026 Prince Yadav • Academic Task I (CA-1) — MGNM501: Career Planning • Lovely Professional University
+</footer>
+
+</body>
+</html>
